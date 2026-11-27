@@ -1,0 +1,19 @@
+question,reference,answer,faithfulness,answer_relevancy,context_precision,context_recall
+What is gradient descent?,Write an accurate textbook-based explanation of gradient descent.,"**Gradient descent** is an iterative optimization method that uses the derivative (gradient) of a function to move the function’s input *downhill* toward a minimum.
+
+* How it works  
+  * For a scalar‑valued function \(f(x)\) (or a loss defined on model parameters), the gradient \(\nabla f(x)\) tells the direction of steepest increase.  
+  * By taking a small step in the opposite direction—i.e., updating  
+    \[
+    x \leftarrow x - \eta \,\nabla f(x)
+    \]  
+    where \(\eta\) is a learning‑rate (step size)—the value of the function is reduced. Repeating this update drives the parameters toward a point where the gradient is (approximately) zero, which corresponds to a local minimum [Passage 4 | Source: dl.pdf | Page 99].
+
+* Intuition  
+  * The derivative gives the slope at the current point, so it tells us how to scale a tiny change in the input to achieve a corresponding change in the output. Moving opposite the slope therefore lowers the function value, much like walking down the steepest part of a hill [Passage 4 | Source: dl.pdf | Page 99].
+
+* Practical notes  
+  * In high‑dimensional problems the curvature can differ a lot across directions (the Hessian’s condition number can be large). Plain gradient descent may then “wiggle” back and forth along steep directions while making slow progress in shallow ones [Passage 1 | Source: dl.pdf | Page 107; Passage 2 | Source: dl.pdf | Page 105].  
+  * To reduce the computational cost of evaluating the full gradient on huge datasets, a stochastic version samples a small minibatch of examples and uses the average gradient of that minibatch as an estimate [Passage 5 | Source: dl.pdf | Page 168].
+
+In short, gradient descent repeatedly adjusts parameters by stepping opposite to the gradient, gradually decreasing the objective function until it reaches (or approaches) a minimum.",,,,

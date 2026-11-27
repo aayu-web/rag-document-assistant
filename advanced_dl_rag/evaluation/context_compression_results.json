@@ -1,0 +1,268 @@
+{
+  "question": "Explain the difference between gradient descent, stochastic gradient descent, and mini-batch gradient descent.",
+  "retrieved_passages": 10,
+  "compression_ratio_target": 0.35,
+  "selected_evidence": [
+    {
+      "text": "Put another way, traditional stochastic gradient descent uses an unbiased estimate of the gradient, while gradient descent with norm clipping introduces a heuristic bias that we know empirically to be useful.",
+      "source": "dl.pdf",
+      "page": "431",
+      "passage_rank": 1,
+      "score": 6.969173908233643,
+      "words": 31
+    },
+    {
+      "text": "This stands in contrast to traditional minibatch gradient descent, where the true gradient direction is equal to the average over all minibatch gradients.",
+      "source": "dl.pdf",
+      "page": "431",
+      "passage_rank": 1,
+      "score": 5.896944046020508,
+      "words": 23
+    },
+    {
+      "text": "With elementwise clipping, the direction of the update is not aligned with the true gradient or the minibatch gradient, but it is still a descent direction.",
+      "source": "dl.pdf",
+      "page": "431",
+      "passage_rank": 1,
+      "score": -0.37322014570236206,
+      "words": 26
+    },
+    {
+      "text": "The canonical example of a stochastic method is stochastic gradient descent, presented in detail in section 8.3.1.",
+      "source": "dl.pdf",
+      "page": "295",
+      "passage_rank": 2,
+      "score": 1.8597922325134277,
+      "words": 17
+    },
+    {
+      "text": "Minibatch sizes are generally driven by the following factors:\n- Larger batches provide a more accurate estimate of the gradient, but with less than linear returns.",
+      "source": "dl.pdf",
+      "page": "295",
+      "passage_rank": 2,
+      "score": -0.5638772249221802,
+      "words": 26
+    },
+    {
+      "text": "_CHAPTER 8.",
+      "source": "dl.pdf",
+      "page": "295",
+      "passage_rank": 2,
+      "score": -8.895400047302246,
+      "words": 2
+    },
+    {
+      "text": "##### **8.3.1 Stochastic Gradient Descent**\nStochastic gradient descent (SGD) and its variants are probably the most used optimization algorithms for machine learning in general and for deep learning in particular.",
+      "source": "dl.pdf",
+      "page": "310",
+      "passage_rank": 3,
+      "score": 3.268284320831299,
+      "words": 30
+    },
+    {
+      "text": "This may be accelerated considerably by using stochastic gradient descent to follow the gradient of randomly selected minibatches downhill, as discussed in section 5.9 and section 8.1.3.",
+      "source": "dl.pdf",
+      "page": "310",
+      "passage_rank": 3,
+      "score": 2.978868007659912,
+      "words": 27
+    },
+    {
+      "text": "**Algorithm 8.1** Stochastic gradient descent (SGD) update at training iteration _k_",
+      "source": "dl.pdf",
+      "page": "310",
+      "passage_rank": 3,
+      "score": -0.3427756130695343,
+      "words": 11
+    },
+    {
+      "text": "OPTIMIZATION FOR TRAINING DEEP MODELS_\n#### **8.3 Basic Algorithms**\nWe have previously introduced the gradient descent (section 4.3) algorithm that follows the gradient of an entire training set downhill.",
+      "source": "dl.pdf",
+      "page": "310",
+      "passage_rank": 3,
+      "score": -2.8416104316711426,
+      "words": 29
+    },
+    {
+      "text": "This terminology can be somewhat confusing because the word “batch” is also often used to describe the minibatch used by minibatch stochastic gradient descent.",
+      "source": "dl.pdf",
+      "page": "294",
+      "passage_rank": 4,
+      "score": 3.8256263732910156,
+      "words": 24
+    },
+    {
+      "text": "Typically the term “batch gradient descent” implies the use of the full training set, while the use of the term “batch” to describe a group of examples does not.",
+      "source": "dl.pdf",
+      "page": "294",
+      "passage_rank": 4,
+      "score": 3.024967670440674,
+      "words": 29
+    },
+    {
+      "text": "The insight of stochastic gradient descent is that the gradient is an expectation.",
+      "source": "dl.pdf",
+      "page": "168",
+      "passage_rank": 5,
+      "score": 3.4147188663482666,
+      "words": 13
+    },
+    {
+      "text": "The stochastic gradient descent algorithm then follows the estimated gradient downhill:\nwhere __ is the learning rate.",
+      "source": "dl.pdf",
+      "page": "168",
+      "passage_rank": 5,
+      "score": 1.7749685049057007,
+      "words": 17
+    },
+    {
+      "text": ".",
+      "source": "dl.pdf",
+      "page": "168",
+      "passage_rank": 5,
+      "score": -6.5878424644470215,
+      "words": 1
+    },
+    {
+      "text": ".",
+      "source": "dl.pdf",
+      "page": "168",
+      "passage_rank": 5,
+      "score": -6.5878424644470215,
+      "words": 1
+    },
+    {
+      "text": "152",
+      "source": "dl.pdf",
+      "page": "168",
+      "passage_rank": 5,
+      "score": -7.672391414642334,
+      "words": 1
+    },
+    {
+      "text": "An interesting motivation for minibatch stochastic gradient descent is that it follows the gradient of the true _generalization error_ (equation 8.2) so long as no examples are repeated.",
+      "source": "dl.pdf",
+      "page": "296",
+      "passage_rank": 6,
+      "score": 5.278347492218018,
+      "words": 28
+    },
+    {
+      "text": "Most implementations of minibatch stochastic gradient\n280",
+      "source": "dl.pdf",
+      "page": "296",
+      "passage_rank": 6,
+      "score": -0.13772588968276978,
+      "words": 7
+    },
+    {
+      "text": "This can be solved using **asynchronous stochastic gradient descent** (Bengio _et al._ , 2001; Recht _et al._ , 2011).",
+      "source": "dl.pdf",
+      "page": "463",
+      "passage_rank": 7,
+      "score": 0.2654300928115845,
+      "words": 19
+    },
+    {
+      "text": "Distributed asynchronous gradient descent remains the primary strategy for training large deep networks and is used by most major deep learning groups in industry (Chilimbi _et al._ , 2014; Wu _et al._ , 2015).",
+      "source": "dl.pdf",
+      "page": "463",
+      "passage_rank": 7,
+      "score": -0.6563047766685486,
+      "words": 34
+    },
+    {
+      "text": "Dean _et al._ (2012) pioneered the multi-machine implementation of this lock-free approach to gradient descent, where the parameters are managed by a **parameter server** rather than stored in shared memory.",
+      "source": "dl.pdf",
+      "page": "463",
+      "passage_rank": 7,
+      "score": -1.5111522674560547,
+      "words": 30
+    },
+    {
+      "text": "This reduces the average amount of improvement that each gradient descent step yields, because some of the cores overwrite each other’s progress, but the increased rate of production of steps causes the learning process to be faster overall.",
+      "source": "dl.pdf",
+      "page": "463",
+      "passage_rank": 7,
+      "score": -1.8544750213623047,
+      "words": 38
+    },
+    {
+      "text": "The fact that stochastic gradient descent minimizes generalization error is easiest to see in the online learning case, where examples or minibatches are drawn from a **stream** of data.",
+      "source": "dl.pdf",
+      "page": "297",
+      "passage_rank": 8,
+      "score": 3.952162265777588,
+      "words": 29
+    },
+    {
+      "text": "By comparison, the true gradient of the total cost function becomes small and then **0** when we approach and reach a minimum using batch gradient descent, so batch gradient descent can use a fixed learning rate.",
+      "source": "dl.pdf",
+      "page": "310",
+      "passage_rank": 9,
+      "score": 3.5214920043945312,
+      "words": 36
+    },
+    {
+      "text": "**Algorithm 8.1** Stochastic gradient descent (SGD) update at training iteration _k_\n**Require:** Learning rate _k_ .",
+      "source": "dl.pdf",
+      "page": "310",
+      "passage_rank": 9,
+      "score": -0.4883634150028229,
+      "words": 16
+    },
+    {
+      "text": ".",
+      "source": "dl.pdf",
+      "page": "310",
+      "passage_rank": 9,
+      "score": -6.58784294128418,
+      "words": 1
+    },
+    {
+      "text": ".",
+      "source": "dl.pdf",
+      "page": "310",
+      "passage_rank": 9,
+      "score": -6.58784294128418,
+      "words": 1
+    },
+    {
+      "text": "The use of an optimization algorithm such as stochastic gradient descent that makes small incremental changes to the weights and tends to halt in areas that are nearer to the initial parameters (whether due to getting stuck in a region of low gradient, or\n302",
+      "source": "dl.pdf",
+      "page": "318",
+      "passage_rank": 10,
+      "score": 2.7501306533813477,
+      "words": 45
+    }
+  ],
+  "results": [
+    {
+      "mode": "baseline",
+      "question": "Explain the difference between gradient descent, stochastic gradient descent, and mini-batch gradient descent.",
+      "rewritten_query": "difference between gradient descent, stochastic gradient descent, and mini-batch gradient descent",
+      "context_words": 1775,
+      "latency_seconds": 2.892,
+      "usage": {
+        "input_tokens": 2810,
+        "output_tokens": 747,
+        "total_tokens": 3557
+      },
+      "answer": "**Gradient‑descent (often called *batch* gradient descent)**  \n- The update uses the gradient computed on **the entire training set**.  \n- Because every example contributes, the direction is an **unbiased** estimate of the true gradient of the full cost function and the step is a true descent direction.  \n- The cost of one step grows linearly with the number of training examples \\(O(m)\\) (see Passage 5).  \n- This method can become prohibitively slow when the data set contains millions or billions of examples.\n\n**Stochastic gradient descent (SGD)**  \n- Instead of the full set, SGD uses **a single training example** (or a single randomly drawn sample) to form the gradient estimate at each iteration.  \n- The estimate is still **unbiased** (the expectation over the random draw equals the true gradient) but it is very noisy, which introduces a source of stochastic “gradient noise” (Passage 9).  \n- Because only one example is processed, each update is cheap and the algorithm can make many rapid steps, but the noisy direction may cause the optimizer to wander around a minimum.\n\n**Mini‑batch gradient descent** (the most common variant of SGD)  \n- A **small batch of \\(m\\) examples** (typically 1–few hundred, often a power of 2 such as 32, 64, 128) is sampled i.i.d. from the data set at each step (Passage 5, 8).  \n- The gradient is the **average** over this mini‑batch, giving a compromise between the two extremes:  \n  * More accurate than a single‑example estimate (lower variance).  \n  * Much cheaper than using the whole data set (still \\(O(m)\\) with \\(m\\) small).  \n- The estimate remains **unbiased** with respect to the true gradient (Passage 3, 9), but the variance is reduced compared with pure SGD.  \n- Mini‑batch size is chosen based on hardware considerations (memory limits, parallelism, GPU efficiency) and diminishing returns on gradient accuracy (Passage 2).\n\n**Summary of the three**  \n\n| Method | Gradient source | Cost per update | Estimate bias/variance |\n|--------|----------------|----------------|------------------------|\n| Batch (full‑gradient) | All training examples | \\(O(\\text{#examples})\\) – expensive for large data | Unbiased, zero variance (exact gradient) |\n| Stochastic | One randomly drawn example | \\(O(1)\\) – very cheap | Unbiased, high variance (noisy direction) |\n| Mini‑batch | Small random subset (e.g., 32–256) | \\(O(m)\\) with small \\(m\\) – moderate cost | Unbiased, reduced variance (trade‑off) |\n\nThus, gradient descent uses the whole data set each step, stochastic gradient descent uses a single example, and mini‑batch gradient descent uses a modest number of examples to balance computational efficiency and gradient accuracy. (Sources: Passages 3, 5, 8, 9, 2)."
+    },
+    {
+      "mode": "compressed",
+      "question": "Explain the difference between gradient descent, stochastic gradient descent, and mini-batch gradient descent.",
+      "rewritten_query": "difference between gradient descent, stochastic gradient descent, and mini-batch gradient descent",
+      "context_words": 824,
+      "latency_seconds": 2.167,
+      "usage": {
+        "input_tokens": 1469,
+        "output_tokens": 773,
+        "total_tokens": 2242
+      },
+      "answer": "**Gradient descent (often called *batch* gradient descent)**  \n- The update uses the gradient computed on **the entire training set**.  \n- Because the full‑dataset gradient is exact, the direction of the step is the true gradient direction (the “descent direction”) and the method is deterministic.  \n- It can use a fixed learning rate and only stops when the true gradient becomes very small (≈ 0) near a minimum【Evidence 10】.  \n\n**Stochastic gradient descent (SGD)**  \n- Instead of the full‑dataset gradient, SGD uses the gradient of a **single randomly chosen training example** (or, more generally, an unbiased estimate of the gradient).  \n- The estimate is *unbiased* – its expectation equals the true gradient – but each individual step is noisy. This noise can help escape shallow minima and makes the algorithm fast because only one example is processed per update【Evidence 13】【Evidence 14】.  \n- The update rule is the same as gradient descent, but applied to the randomly selected example, so the direction is not exactly the true gradient but still points downhill on average【Evidence 7】.  \n\n**Mini‑batch gradient descent**  \n- This is a middle ground: each update uses the gradient averaged over a **small batch of examples** (more than one, but far fewer than the whole data set).  \n- Larger batches give a more accurate gradient estimate (less variance) but with diminishing returns; the batch size is chosen to balance accuracy and computational efficiency【Evidence 5】.  \n- The true gradient direction equals the average of all minibatch gradients, but when *element‑wise* clipping is applied the update direction may no longer align with either the true gradient or the minibatch gradient, yet it remains a descent direction【Evidence 2】【Evidence 3】.  \n\n**Key distinctions**\n\n| Method | Gradient source | Estimate bias | Typical batch size | Characteristics |\n|--------|----------------|---------------|-------------------|-----------------|\n| Batch (full‑gradient) | Entire training set | None (exact) | N = all examples | Deterministic, slower per step, converges when gradient ≈ 0 |\n| Stochastic (SGD) | One random example | Unbiased (no systematic error) | 1 | Very noisy updates, fast per step, can escape shallow minima |\n| Mini‑batch | Small random subset | Slight bias if clipping is used; otherwise unbiased | >1 but < N | Reduces variance vs. SGD, still faster than full batch |\n\nThus, gradient descent uses the full‑dataset gradient, stochastic gradient descent uses a single‑example (unbiased) estimate, and mini‑batch gradient descent averages over a modest number of examples to trade off between accuracy and speed."
+    }
+  ],
+  "context_word_reduction_percent": 53.58
+}

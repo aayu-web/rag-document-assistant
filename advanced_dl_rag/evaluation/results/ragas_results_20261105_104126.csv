@@ -1,0 +1,20 @@
+question,reference,answer,faithfulness,answer_relevancy,context_precision,context_recall
+What is gradient descent?,Write an accurate textbook-based explanation of gradient descent.,"**Gradient descent** is an optimization algorithm that iteratively moves a variable (or a set of parameters) in the direction that most rapidly decreases a loss (or objective) function.
+
+* How it works  
+  * For a scalar function \(y = f(x)\) the derivative \(f'(x)\) gives the slope of the function at the current point \(x\) — i.e., how a small change in \(x\) changes the output \(y\) 【Passage 4】.  
+  * By taking a small step opposite to the sign of the derivative, the function value is reduced:  
+    \[
+    x \leftarrow x - \eta \, \text{sign}\bigl(f'(x)\bigr)
+    \]
+    where \(\eta\) (often called the learning rate) controls the step size. Repeating this update “walks downhill” toward a local minimum 【Passage 4】.
+
+* Intuition  
+  * The derivative tells us the direction of steepest ascent; moving in the opposite direction (the negative gradient) therefore gives the steepest descent.  
+  * When the derivative is zero (\(f'(x)=0\)), the algorithm has reached a **critical point** (which may be a minimum, maximum, or saddle point) and no further infinitesimal improvement is possible 【Passage 4】.
+
+* Extensions  
+  * In multiple dimensions the gradient is a vector of partial derivatives, and the same principle applies: update each parameter opposite to its partial derivative.  
+  * Stochastic gradient descent (SGD) approximates the full gradient using a small random minibatch of training examples, making each update much cheaper for large datasets 【Passage 5】.
+
+In summary, gradient descent uses the derivative (or gradient) of a function to take repeated small steps in the direction that reduces the function value, ultimately seeking a local minimum. 【Passage 4】",,,,

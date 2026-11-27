@@ -1,0 +1,65 @@
+question,reference,answer,faithfulness,answer_relevancy,context_precision,context_recall
+What is gradient descent?,Write an accurate textbook-based explanation of gradient descent.,"**Gradient descent** is an iterative optimization method that uses the derivative (gradient) of a function to move the function’s input toward a minimum.
+
+* How it works  
+  * For a scalar function \(y = f(x)\) the derivative \(f'(x)\) tells us the slope of the function at the current point \(x\).  
+  * By taking a small step in the opposite direction of the slope, the function value decreases:  
+
+\[
+x_{\text{new}} = x_{\text{old}} - \eta \, f'(x_{\text{old}})
+\]
+
+where \(\eta\) (often called the *learning rate* or *step size*) controls how large each step is. Repeating this update drives the parameters toward a point where the gradient is zero—a local minimum [Passage 4 | Source: dl.pdf | Page 99].
+
+* Intuition  
+  * The gradient points uphill; moving opposite to it is “going downhill.”  
+  * By repeatedly applying this rule, the algorithm follows the steepest descent path until it reaches a flat region (a critical point) that is typically a local minimum.
+
+* Extensions  
+  * In high‑dimensional problems the same idea applies: the gradient is a vector of partial derivatives, and each component is updated in the opposite direction.  
+  * When the dataset is very large, a *stochastic* version estimates the gradient from a small random minibatch of examples, but the core principle—stepping opposite the gradient—remains the same [Passage 5 | Source: dl.pdf | Page 168].
+
+In short, gradient descent is a simple, derivative‑based technique for minimizing functions by iteratively moving parameters in the direction that most rapidly reduces the objective.",,,,
+Explain the backpropagation algorithm.,Write an accurate textbook-based explanation of backpropagation.,"**Back‑propagation** is the algorithm that computes the gradients of a neural‑network’s cost function with respect to all of its parameters (weights and biases).  
+It is **only** the gradient‑computation step; the actual learning (e.g., updating the parameters) is done by another algorithm such as stochastic gradient descent [Passage 1].
+
+---
+
+### How the algorithm works  
+
+1. **Forward propagation** –  
+   An input **x** is fed through the network layer‑by‑layer, producing activations **a**⁽ᵏ⁾ and finally the network output \(\hat y\). The scalar cost \(J(\theta)\) (or loss \(L\)) is then evaluated from \(\hat y\) and the target **y** [Passage 2].
+
+2. **Initialize the backward pass** –  
+   Compute the gradient of the cost with respect to the output layer’s activations:  
+   \[
+   g \leftarrow \nabla_{\hat y} J = \nabla_{\hat y} L(\hat y, y)
+   \]  
+   This gives the “error signal” that tells how the output should change to reduce the loss [Passage 4].
+
+3. **Propagate the error backward through the layers** –  
+   For each layer \(k = l, l-1, \dots , 1\) (starting at the output layer and moving toward the first hidden layer), use the chain rule to convert the gradient on the activations of layer \(k\) into:
+   * the gradient on the activations of the previous layer \(k-1\) (so the error can continue moving backward), and  
+   * the gradients on the layer’s parameters (weights and biases).  
+
+   These parameter gradients tell how each weight and bias should be adjusted to lower the cost [Passage 4].
+
+4. **Use the gradients for learning** –  
+   The obtained gradients can be fed directly into a stochastic‑gradient update (e.g., \( \theta \leftarrow \theta - \eta \nabla_\theta J\)) or into any other gradient‑based optimizer [Passage 4].
+
+---
+
+### Key points to remember  
+
+* **Back‑propagation ≠ learning** – it only supplies the gradient; a separate optimizer performs the parameter update [Passage 1].  
+* It is **general**: although most often described for multilayer feed‑forward networks, the same principle can compute derivatives of any differentiable function, not just the cost‑w.r.t. parameters [Passage 1].  
+* The algorithm is efficient because it re‑uses intermediate results from the forward pass, avoiding the expensive symbolic differentiation of the whole network [Passage 2].
+
+In short, back‑propagation is a systematic way to “push” the error from the output back through the network, layer by layer, producing the gradients needed to train the model.",,,,
+What is the vanishing gradient problem?,Write an accurate textbook-based explanation of the vanishing gradient problem.,"The vanishing gradient problem occurs when the error signal that is back‑propagated through a network becomes **exponentially smaller** as it moves backward through many time steps (in recurrent networks) or many layers (in very deep feed‑forward nets).  
+
+* In a recurrent neural network (RNN) the same weight matrix is applied at every time step.  When this matrix is multiplied repeatedly, its eigenvalues are raised to the power of the number of steps *t*.  If the magnitude of an eigenvalue is **< 1**, the corresponding component of the hidden state decays toward zero; if it is **> 1**, it blows up.  Consequently, the gradient of a long‑term interaction is many orders of magnitude smaller than the gradient of a short‑term interaction, making it hard for gradient‑based learning to adjust parameters that affect distant time steps 【Passage 1†L1-L7】【Passage 4†L1-L5】.  
+
+* The same effect can appear in very deep feed‑forward networks when the same weight matrix is effectively used at each layer.  The product of many similar transformations causes the signal (and its gradient) to either shrink toward zero or explode, which hampers learning of deep dependencies 【Passage 5†L1-L4】.  
+
+Because the gradients vanish, the optimizer receives almost no information about how to change the earlier weights, so learning long‑range or long‑term dependencies becomes extremely slow or fails altogether.  This is why special architectures (e.g., LSTMs), careful initializations, or alternative training tricks are often used to mitigate the problem.",,,,

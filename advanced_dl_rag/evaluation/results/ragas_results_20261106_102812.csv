@@ -1,0 +1,17 @@
+question,reference,answer,faithfulness,answer_relevancy,context_precision,context_recall
+What is gradient descent?,Write an accurate textbook-based explanation of gradient descent.,"**Gradient descent** is an optimization algorithm that repeatedly moves a point \(x\) in the direction opposite to the gradient of a function \(f\) in order to lower the function’s value.  
+
+- The gradient (the derivative in one dimension, or the vector of partial derivatives in many dimensions) tells us the slope of \(f\) at the current point.  
+- By taking a small step \(\eta\) (the *learning rate*) opposite to that slope, we obtain a new point  
+
+\[
+x_{\text{new}} = x_{\text{old}} - \eta \,\nabla f(x_{\text{old}}),
+\]
+
+which is guaranteed to reduce the function value for a sufficiently small \(\eta\) [Passage 4].  
+
+In simple terms, gradient descent “looks downhill” on the surface defined by the function and walks downhill step‑by‑step until it reaches a point where the gradient is (approximately) zero—a local minimum.  
+
+The method works for functions of one variable as well as for high‑dimensional problems, but its performance can suffer when the curvature of the function varies a lot across directions (i.e., when the Hessian matrix is poorly conditioned) [Passage 1, 2]. In such cases more advanced techniques that use curvature information are often preferred.  
+
+So, gradient descent is the basic iterative rule that uses first‑order derivative information to find minima of differentiable functions.",,,,

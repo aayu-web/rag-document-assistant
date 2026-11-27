@@ -1,0 +1,121 @@
+question,reference,answer,faithfulness,answer_relevancy,context_precision,context_recall
+What is gradient descent?,Write an accurate textbook-based explanation of gradient descent.,"**Gradient descent** is an iterative optimization method that uses the derivative (gradient) of a function to move the function’s input variables toward a minimum.
+
+* How it works  
+  * For a scalar function \(y = f(x)\) the derivative \(f'(x)\) tells us the slope of the function at the current point \(x\).  
+  * By taking a small step in the opposite direction of the slope, the function value decreases:  
+
+\[
+x_{\text{new}} = x_{\text{old}} - \eta \, f'(x_{\text{old}})
+\]
+
+where \(\eta\) (often called the learning rate) controls the step size. Repeating this update moves the point “downhill” until it reaches a location where the gradient is (approximately) zero—a local minimum [Passage 4 | Source: dl.pdf | Page 99].
+
+* Intuition  
+  * The gradient points in the direction of steepest ascent; moving opposite to it follows the steepest descent.  
+  * This process is analogous to walking down a hill by always stepping in the direction that most rapidly lowers your altitude.
+
+* Practical notes from the textbook  
+  * In multiple dimensions the gradient is a vector of partial derivatives, and the same update rule applies to each coordinate.  
+  * When the curvature of the function varies a lot across directions (i.e., the Hessian has a poor condition number), plain gradient descent can be slow because a single step size must be small enough to avoid overshooting in steep directions while still making progress in shallow ones [Passage 2 | Source: dl.pdf | Page 105].
+
+In summary, gradient descent is a simple, derivative‑based algorithm that repeatedly adjusts parameters opposite to the gradient in order to minimize a function.",,,,
+Explain the backpropagation algorithm.,Write an accurate textbook-based explanation of backpropagation.,"**Back‑propagation** is the procedure that a neural network uses to obtain the gradient of a scalar cost \(J(\theta)\) with respect to the parameters \(\theta\).  
+It is **not** the whole learning algorithm (the learning step itself is usually performed by an optimizer such as stochastic gradient descent); it is only the way the required derivatives are computed 【Passage 1】.
+
+---
+
+### How the algorithm works (high‑level view)
+
+1. **Forward propagation**  
+   * An input vector **\(x\)** is fed into the network.  
+   * Each layer applies its weights, biases and activation function, passing the result to the next layer until the final output \(\hat y\) is produced.  
+   * Using \(\hat y\) and the target, a scalar loss (cost) \(J(\theta)\) is evaluated.  
+   This forward sweep gathers all the intermediate activations that will be needed later 【Passage 2】.
+
+2. **Backward (reverse) propagation**  
+   * Starting from the scalar cost, the algorithm “flows” information **backwards** through the network.  
+   * At each layer it applies the chain rule to compute the derivative of the cost with respect to that layer’s parameters (weights and biases).  
+   * The result is an “error signal” that is passed to the preceding layer, allowing the gradient to be built layer‑by‑layer.  
+   * Because the same operations are reused at every layer, the whole gradient can be obtained with a simple, inexpensive procedure 【Passage 2】.
+
+3. **Result**  
+   * After the backward sweep finishes, we have the full gradient \(\nabla_{\theta} J(\theta)\).  
+   * An external optimizer (e.g., stochastic gradient descent) can then update the parameters using this gradient.
+
+---
+
+### Key points from the context
+
+- **Scope** – Back‑propagation only computes gradients; the learning rule (e.g., SGD) is separate 【Passage 1】.  
+- **Generality** – Although most often described for multilayer feed‑forward networks, the same principle can compute derivatives of *any* differentiable function, not just the cost‑with‑respect‑to‑parameters 【Passage 1】.  
+- **Mechanism** – It works by propagating derivative information backward from the cost to earlier parts of the network, mirroring the forward flow of activations 【Passage 2】.  
+- **Efficiency** – The algorithm avoids the costly evaluation of an explicit analytical gradient expression; instead it reuses intermediate results from the forward pass, making the computation “simple and inexpensive” 【Passage 2】.
+
+In summary, back‑propagation is a systematic way to apply the chain rule across the layers of a neural network, turning the scalar loss into a set of parameter gradients that can then be used by a learning algorithm to improve the model.",,,,
+What is the vanishing gradient problem?,Write an accurate textbook-based explanation of the vanishing gradient problem.,"The vanishing gradient problem occurs when the error signal that is back‑propagated through a network becomes **exponentially smaller** as it moves backward through many time steps (in recurrent networks) or many layers (in very deep feed‑forward nets).  
+
+* In recurrent neural networks (RNNs) the same weight matrix is applied at every time step.  If the eigenvalues of that matrix have magnitude < 1, repeated multiplication causes the hidden state—and the gradient of a long‑term interaction—to shrink toward zero; if the magnitude > 1, the values explode instead [Passage 4].  
+* Because the gradient for a long‑term dependency is many orders of magnitude smaller than the gradient for a short‑term dependency, the learning signal for the long‑range part is “hidden” by the much larger fluctuations coming from short‑range parts.  Consequently, gradient‑based optimization becomes extremely slow or fails altogether when trying to capture dependencies that span more than a few steps (e.g., sequences longer than 10–20 time steps) [Passage 1].  
+
+In short, the vanishing gradient problem means that, during training, the influence of early inputs or lower layers on the loss diminishes to near‑zero, making it hard for the model to learn long‑term or deep relationships.  
+
+**Sources**: Passage 1 (dl.pdf, p. 419); Passage 4 (dl.pdf, p. 419).",,,,
+What is the difference between batch gradient descent and stochastic gradient descent?,Explain the differences in how the two methods calculate gradients and update parameters.,"**Batch gradient descent** (also called *deterministic* gradient descent) and **stochastic gradient descent** (SGD) differ mainly in how many training examples are used to compute each parameter update.
+
+| Aspect | Batch (deterministic) gradient descent | Stochastic gradient descent |
+|--------|----------------------------------------|-----------------------------|
+| **Data used per update** | **All** training examples are processed together in one large “batch”. The gradient is the exact average over the whole dataset. | Only a **small subset** (a minibatch) of examples—often a single example—is sampled at each iteration. The gradient is an estimate based on that subset. |
+| **Gradient estimate** | Exact (no sampling noise). The update direction is the true gradient of the total cost function. | Noisy, unbiased estimate of the true gradient. The randomness introduces a source of noise that never completely vanishes, even near a minimum. |
+| **Learning‑rate schedule** | Can often use a **fixed** learning rate because the gradient becomes small and eventually zero at a minimum. | Typically requires a **decreasing** learning rate (e.g., ηₖ) to guarantee convergence, since the stochastic estimate remains noisy. (See Passage 4.) |
+| **Computation per update** | Expensive: each update costs O(m) where *m* is the training‑set size. | Cheap: each update costs O(1) with respect to *m* (the cost depends only on the minibatch size). This makes SGD scalable to very large datasets. (Passage 5.) |
+| **Terminology** | The term “batch” here means *the whole training set*. It is sometimes confused with the “batch size” used for minibatches in SGD. (Passage 2.) | Historically called “minibatch” or “minibatch stochastic” methods; nowadays the term “stochastic” is used for any method that updates with a subset of the data. (Passage 3.) |
+| **Practical considerations** | Provides a very accurate gradient direction but gives diminishing returns for larger batches and can be limited by memory. | Provides a less accurate direction but allows parallel processing, better utilization of hardware (e.g., GPUs), and can handle much larger datasets. (Passage 3.) |
+
+In short, **batch gradient descent** computes the true gradient using the entire dataset each step, while **stochastic gradient descent** approximates the gradient using a randomly sampled minibatch, trading off accuracy for speed and scalability. The two approaches also differ in how the learning rate is chosen and in their computational cost per iteration. (Sources: Passages 2, 3, 4, 5.)",,,,
+Explain the architecture of a feedforward neural network.,"Describe the input layer, hidden layers, output layer and forward propagation.","A **feedforward neural network** (also called a *deep feedforward network* or *multilayer perceptron* – MLP) is a model that maps an input vector **x** to an output **y** by passing the data through a series of layers that have only forward‑going connections — no output is ever fed back into earlier layers 【Passage 2】.  
+
+### Basic structural elements  
+
+| Component | Role |
+|-----------|------|
+| **Input layer** | Holds the raw features of the example (the vector **x**). |
+| **Hidden layers** | One or more intermediate layers that transform the input using learned weights and **activation functions** (e.g., rectified linear units, sigmoids). The number of hidden layers is the *depth* of the network, and the number of units in each layer is the *width*【Passage 1】. |
+| **Output layer** | Produces the final prediction **y** (e.g., class probabilities for a classifier). The form of the output units is chosen to match the task (softmax for multiclass, linear for regression, etc.)【Passage 3】. |
+
+### How information flows  
+
+1. **Linear transformation** – For each layer, the activations from the previous layer are multiplied by a weight matrix (and optionally added to a bias vector).  
+2. **Non‑linear activation** – The result is passed through an activation function (e.g., ReLU = max(0, z)) to introduce non‑linearity, which allows the network to model complex functions beyond simple linear mappings【Passage 5】.  
+3. The transformed activations become the input to the next layer. This process repeats until the output layer is reached, yielding **y** = *f*(**x**; θ), where θ denotes all the learned parameters【Passage 2】.
+
+### Design choices  
+
+- **Depth vs. width** – A single hidden layer is already sufficient to fit any training set (the universal approximation property), but deeper networks can often achieve the same performance with far fewer units per layer and fewer total parameters, at the cost of harder optimization【Passage 1】.  
+- **Activation functions** – Modern feedforward nets typically use piecewise‑linear units such as rectified linear units (ReLU) because they improve training speed and final performance【Passage 5】.  
+- **Training considerations** – The network is trained by choosing an optimizer, a loss (cost) function, and the appropriate output‑unit form, then using back‑propagation (or its modern variants) to compute gradients and update the weights【Passage 3】.  
+
+### Summary  
+
+A feedforward neural network consists of an input layer, a stack of hidden layers (each applying a linear transform followed by a non‑linear activation), and an output layer. Information moves strictly forward from input to output, and the architecture’s depth, width, and activation choices determine its capacity to approximate the desired function *f*₍*∗₎. The optimal architecture for a particular task is usually found experimentally by monitoring validation‑set performance.",,,,
+What is regularization in deep learning?,Explain why regularization is used to reduce overfitting.,"**Regularization in deep learning** is a set of techniques that are deliberately added to a learning algorithm to improve its performance on *new* (unseen) data, even if that means the model fits the training data a little less well.  
+
+Key points from the provided material:
+
+1. **Goal – better generalization**  
+   - Regularization aims to reduce the test‑set error, sometimes at the cost of a higher training‑set error. Its purpose is to move a model from an over‑fitting regime (high variance) toward a regime where it captures the true data‑generating process with an acceptable bias‑variance trade‑off【Passage 2】.  
+
+2. **How it works**  
+   - It introduces **constraints or penalties** on the model (e.g., weight decay, sparsity, limiting model complexity) that encode prior knowledge or a generic preference for simpler models【Passage 1】.  
+   - These constraints can also make an otherwise under‑determined problem well‑posed.  
+
+3. **Types of regularization**  
+   - **Penalty‑based methods** (e.g., adding a term to the loss function).  
+   - **Constraint‑based methods** (e.g., limiting the size of weights).  
+   - **Ensemble methods** that combine many hypotheses, such as dropout, which can be viewed as bagging many sub‑networks【Passage 5】.  
+   - Other techniques like batch normalization introduce noise that also has a regularizing effect【Passage 3】.  
+
+4. **Bias‑variance trade‑off**  
+   - By increasing bias slightly, regularization substantially reduces variance, leading to a net improvement in expected error【Passage 2】.  
+
+In summary, regularization in deep learning comprises strategies—penalties, constraints, noise injection, ensemble‑like tricks, etc.—that encourage the network to learn simpler, more robust representations, thereby improving its ability to generalize beyond the training data【Passage 1】【Passage 2】.",,,,

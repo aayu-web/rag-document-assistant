@@ -1,0 +1,23 @@
+question,reference,answer,faithfulness,answer_relevancy,context_precision,context_recall
+What is gradient descent?,Write an accurate textbook-based explanation of gradient descent.,"**Gradient descent** is an optimization algorithm that uses the derivative (gradient) of a function to move its input variables toward a local minimum.
+
+* How it works  
+  * For a scalar function \(y = f(x)\) the derivative \(f'(x)\) tells the slope of the function at the current point \(x\) — i.e., how a small change in \(x\) will change the output \(y\) [Passage 4].  
+  * By taking a small step in the *opposite* direction of the gradient (the negative sign), the function value decreases:  
+
+\[
+x \leftarrow x - \eta \, \operatorname{sign}\!\bigl(f'(x)\bigr)
+\]
+
+  where \(\eta\) (often called the learning rate) controls the step size. Repeating this update “descends” the function until a point is reached where the gradient is (approximately) zero, indicating a local minimum [Passage 4].
+
+* Intuition  
+  * The gradient points toward the direction of steepest ascent; moving opposite to it follows the steepest descent, much like walking downhill on a landscape [Passage 4].
+
+* Limitations  
+  * In high‑dimensional problems the curvature can differ greatly across directions (the Hessian may be poorly conditioned). Plain gradient descent then requires a very small step size to avoid overshooting in steep directions, which makes progress slow in flatter directions [Passage 2].  
+  * Stochastic variants (e.g., minibatch SGD) estimate the gradient from a small random subset of data to reduce computational cost [Passage 5].
+
+Thus, gradient descent is a fundamental method for minimizing differentiable functions by iteratively updating parameters opposite to the gradient direction.  
+
+**Sources**: Passage 4 (dl.pdf, p. 99) for the basic definition and update rule; Passage 2 (dl.pdf, p. 105) for the effect of curvature; Passage 5 (dl.pdf, p. 168) for the stochastic minibatch extension.",,0.9612,0.25,0.0

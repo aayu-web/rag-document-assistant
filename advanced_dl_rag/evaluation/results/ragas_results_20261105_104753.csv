@@ -1,0 +1,63 @@
+question,reference,answer,faithfulness,answer_relevancy,context_precision,context_recall
+What is gradient descent?,Write an accurate textbook-based explanation of gradient descent.,"**Gradient descent** is an iterative optimization method that uses the derivative (gradient) of a function to move the function’s input variables toward a minimum.
+
+* How it works  
+  * For a scalar function \(y = f(x)\) the derivative \(f'(x)\) tells us the slope of the function at the current point \(x\).  
+  * By taking a small step in the opposite direction of the slope, the function value decreases:  
+
+\[
+x_{\text{new}} = x_{\text{old}} - \eta \, f'(x_{\text{old}})
+\]
+
+where \(\eta\) (often called the learning rate) controls the step size. Repeating this update moves the point “downhill” until it reaches a location where the gradient is (approximately) zero—a local minimum [Passage 4 | Source: dl.pdf | Page 99].
+
+* Intuition  
+  * The gradient points in the direction of steepest ascent; moving opposite to it follows the steepest descent.  
+  * This process is analogous to walking down a hill by always stepping in the direction that most rapidly lowers your altitude.
+
+* Practical notes from the textbook  
+  * In multiple dimensions the gradient is a vector of partial derivatives, and the same update rule applies to each coordinate.  
+  * When the curvature of the function varies a lot across directions (i.e., the Hessian has a poor condition number), plain gradient descent can be slow because a single step size must be small enough to avoid overshooting in steep directions while still making progress in shallow ones [Passage 2 | Source: dl.pdf | Page 105].
+
+In summary, gradient descent is a simple, derivative‑based algorithm that repeatedly adjusts parameters opposite to the gradient in order to minimize a function.",,,,
+Explain the backpropagation algorithm.,Write an accurate textbook-based explanation of backpropagation.,"**Back‑propagation** is the procedure that a neural network uses to obtain the gradient of a scalar cost \(J(\theta)\) with respect to the parameters \(\theta\).  
+It is **not** the whole learning algorithm (the learning step itself is usually performed by an optimizer such as stochastic gradient descent); it is only the way the required derivatives are computed 【Passage 1】.
+
+---
+
+### How the algorithm works (high‑level view)
+
+1. **Forward propagation**  
+   * An input vector **\(x\)** is fed into the network.  
+   * Each layer applies its weights, biases and activation function, passing the result to the next layer until the final output \(\hat y\) is produced.  
+   * Using \(\hat y\) and the target, a scalar loss (cost) \(J(\theta)\) is evaluated.  
+   This forward sweep gathers all the intermediate activations that will be needed later 【Passage 2】.
+
+2. **Backward (reverse) propagation**  
+   * Starting from the scalar cost, the algorithm “flows” information **backwards** through the network.  
+   * At each layer it applies the chain rule to compute the derivative of the cost with respect to that layer’s parameters (weights and biases).  
+   * The result is an “error signal” that is passed to the preceding layer, allowing the gradient to be built layer‑by‑layer.  
+   * Because the same operations are reused at every layer, the whole gradient can be obtained with a simple, inexpensive procedure 【Passage 2】.
+
+3. **Result**  
+   * After the backward sweep finishes, we have the full gradient \(\nabla_{\theta} J(\theta)\).  
+   * An external optimizer (e.g., stochastic gradient descent) can then update the parameters using this gradient.
+
+---
+
+### Key points from the context
+
+- **Scope** – Back‑propagation only computes gradients; the learning rule (e.g., SGD) is separate 【Passage 1】.  
+- **Generality** – Although most often described for multilayer feed‑forward networks, the same principle can compute derivatives of *any* differentiable function, not just the cost‑with‑respect‑to‑parameters 【Passage 1】.  
+- **Mechanism** – It works by propagating derivative information backward from the cost to earlier parts of the network, mirroring the forward flow of activations 【Passage 2】.  
+- **Efficiency** – The algorithm avoids the costly evaluation of an explicit analytical gradient expression; instead it reuses intermediate results from the forward pass, making the computation “simple and inexpensive” 【Passage 2】.
+
+In summary, back‑propagation is a systematic way to apply the chain rule across the layers of a neural network, turning the scalar loss into a set of parameter gradients that can then be used by a learning algorithm to improve the model.",,,,
+What is the vanishing gradient problem?,Write an accurate textbook-based explanation of the vanishing gradient problem.,"The vanishing gradient problem occurs when the error signal that is back‑propagated through a network becomes **exponentially smaller** as it moves backward through many time steps (in recurrent networks) or many layers (in very deep feed‑forward nets).  
+
+* In recurrent neural networks (RNNs) the same weight matrix is applied at every time step.  If the eigenvalues of that matrix have magnitude < 1, repeated multiplication causes the hidden state—and the gradient of a long‑term interaction—to shrink toward zero; if the magnitude > 1, the values explode instead [Passage 4].  
+* Because the gradient for a long‑term dependency is many orders of magnitude smaller than the gradient for a short‑term dependency, the learning signal for the long‑range part is “hidden” by the much larger fluctuations coming from short‑range parts.  Consequently, gradient‑based optimization becomes extremely slow or fails altogether when trying to capture dependencies that span more than a few steps (e.g., sequences longer than 10–20 time steps) [Passage 1].  
+
+In short, the vanishing gradient problem means that, during training, the influence of early inputs or lower layers on the loss diminishes to near‑zero, making it hard for the model to learn long‑term or deep relationships.  
+
+**Sources**: Passage 1 (dl.pdf, p. 419); Passage 4 (dl.pdf, p. 419).",,,,
